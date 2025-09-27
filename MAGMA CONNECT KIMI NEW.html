@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magma Connect AI & Tech Agency - Pioneering AI Voice Agent Solutions</title>
+    <meta name="description" content="Transform your business communication with intelligent AI voice agents. 24/7 availability, cost reduction, and scalable solutions for growth-oriented businesses.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    
+    <style>
+        :root {
+            --magma-orange: #ff6b35;
+            --magma-red: #e53e3e;
+            --magma-amber: #f59e0b;
+            --dark-bg: #0d0d0d;
+            --dark-secondary: #1a1a1a;
+            --dark-tertiary: #2d2d2d;
+        }
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--dark-secondary) 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(13, 13, 13, 0.8), rgba(13, 13, 13, 0.8)), url('resources/hero-ai-network.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .magma-glow {
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+        }
+        
+        .magma-text {
+            background: linear-gradient(45deg, var(--magma-orange), var(--magma-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.2);
+        }
+        
+        .btn-magma {
+            background: linear-gradient(45deg, var(--magma-orange), var(--magma-red));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-magma:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+        
+        .card-magma {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .input-magma {
+            background: rgba(45, 45, 45, 0.8);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            color: white;
+        }
+        
+        .input-magma:focus {
+            border-color: var(--magma-orange);
+            box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.2);
+        }
+        
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .typing-cursor {
+            color: var(--magma-orange);
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, var(--magma-orange), var(--magma-amber));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .pulse-magma {
+            animation: pulse-magma 2s infinite;
+        }
+        
+        @keyframes pulse-magma {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(255, 107, 53, 0); }
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(13, 13, 13, 0.9);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background Canvas -->
+    <div id="particle-canvas"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold magma-text">Magma Connect</div>
+                    <div class="ml-2 text-sm text-gray-400">AI & Tech Agency</div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-orange-500 font-medium border-b-2 border-orange-500 pb-1">Home</a>
+                    <a href="services.html" class="text-gray-300 hover:text-orange-500 transition-colors">Services</a>
+                    <a href="pricing.html" class="text-gray-300 hover:text-orange-500 transition-colors">Pricing</a>
+                    <a href="about.html" class="text-gray-300 hover:text-orange-500 transition-colors">About</a>
+                    <a href="contact.html" class="text-gray-300 hover:text-orange-500 transition-colors">Contact</a>
+                    <a href="contact.html" class="btn-magma text-white px-6 py-2 rounded-lg font-medium">Get Started</a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-300 hover:text-orange-500">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <div class="flex flex-col space-y-2">
+                    <a href="index.html" class="text-orange-500 font-medium py-2">Home</a>
+                    <a href="services.html" class="text-gray-300 hover:text-orange-500 py-2">Services</a>
+                    <a href="pricing.html" class="text-gray-300 hover:text-orange-500 py-2">Pricing</a>
+                    <a href="about.html" class="text-gray-300 hover:text-orange-500 py-2">About</a>
+                    <a href="contact.html" class="text-gray-300 hover:text-orange-500 py-2">Contact</a>
+                    <a href="contact.html" class="btn-magma text-white px-6 py-2 rounded-lg font-medium text-center mt-4">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="animate-on-scroll">
+                    <h1 class="text-5xl lg:text-7xl font-black mb-6 leading-tight">
+                        <span class="hero-typewriter gradient-text"></span>
+                    </h1>
+                    <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                        Transforming Business Communication with Intelligent AI-Powered Solutions. 
+                        Experience 24/7 availability, cost reduction, and scalable growth with our 
+                        premium AI voice agent technology.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button id="ai-demo-button" class="btn-magma text-white px-8 py-4 rounded-lg font-semibold text-lg hover-lift">
+                            Try AI Demo
+                        </button>
+                        <a href="contact.html" class="border-2 border-orange-500 text-orange-500 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-orange-500 hover:text-white transition-all duration-300 text-center">
+                            Get Started Today
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="animate-on-scroll">
+                    <div class="relative">
+                        <img src="resources/ai-dashboard.jpg" alt="AI Voice Agent Dashboard" class="rounded-lg shadow-2xl magma-glow">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-lg"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="bg-black/70 backdrop-blur-sm rounded-lg p-4">
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-orange-500 font-semibold">Live Calls: 247</span>
+                                    <span class="text-green-400 font-semibold">Success Rate: 98.7%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- AI Demo Interface -->
+        <div id="ai-demo-interface" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden"></div>
+    </section>
+    
+    <!-- ROI Calculator Section -->
+    <section class="py-20 bg-gradient-to-b from-gray-900 to-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl lg:text-5xl font-bold mb-6">
+                    Calculate Your <span class="magma-text">ROI</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Discover how much you can save with AI voice agents. Our interactive calculator 
+                    shows real-time cost comparisons and potential savings for your business.
+                </p>
+            </div>
+            
+            <div id="roi-calculator" class="max-w-4xl mx-auto animate-on-scroll">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                    <div class="card-magma p-6 rounded-lg">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Calls Per Day</label>
+                        <input type="number" id="calls-per-day" value="100" min="1" max="10000" 
+                               class="w-full input-magma px-4 py-3 rounded-lg focus:outline-none">
+                    </div>
+                    <div class="card-magma p-6 rounded-lg">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Average Call Duration (minutes)</label>
+                        <input type="number" id="avg-call-duration" value="5" min="1" max="60" 
+                               class="w-full input-magma px-4 py-3 rounded-lg focus:outline-none">
+                    </div>
+                    <div class="card-magma p-6 rounded-lg">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Employee Hourly Rate ($)</label>
+                        <input type="number" id="hourly-rate" value="25" min="10" max="100" 
+                               class="w-full input-magma px-4 py-3 rounded-lg focus:outline-none">
+                    </div>
+                </div>
+                
+                <div id="roi-results" class="animate-on-scroll"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Core Benefits Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl lg:text-5xl font-bold mb-6">
+                    Transform Your Operations with <span class="magma-text">AI Voice Agents</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Experience the power of intelligent automation that scales with your business, 
+                    delivers consistent quality, and provides actionable insights for growth.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-magma p-8 rounded-lg hover-lift animate-on-scroll">
+                    <div class="w-16 h-16 bg-orange-500/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">24/7 Availability</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Never miss a call again. Our AI voice agents work around the clock, 
+                        ensuring your business is always available to customers and prospects.
+                    </p>
+                </div>
+                
+                <div class="card-magma p-8 rounded-lg hover-lift animate-on-scroll">
+                    <div class="w-16 h-16 bg-orange-500/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Cost Reduction</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Reduce operational costs by up to 70% compared to human employees. 
+                        No benefits, no overtime, no training costs – just consistent performance.
+                    </p>
+                </div>
+                
+                <div class="card-magma p-8 rounded-lg hover-lift animate-on-scroll">
+                    <div class="w-16 h-16 bg-orange-500/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Data-Driven Insights</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Get real-time analytics and actionable insights from every conversation. 
+                        Understand customer needs and optimize your business strategies.
+                    </p>
+                </div>
+                
+                <div class="card-magma p-8 rounded-lg hover-lift animate-on-scroll">
+                    <div class="w-16 h-16 bg-orange-500/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Instant Scalability</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Handle peak call volumes effortlessly. Scale up or down instantly 
+                        without the challenges of hiring and training new staff.
+                    </p>
+                </div>
+                
+                <div class="card-magma p-8 rounded-lg hover-lift animate-on-scroll">
+                    <div class="w-16 h-16 bg-orange-500/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Consistent Quality</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Every call handled with the same high standards. No bad days, 
+                        no inconsistencies – just perfect performance every time.
+                    </p>
+                </div>
+                
+                <div class="card-magma p-8 rounded-lg hover-lift animate-on-scroll">
+                    <div class="w-16 h-16 bg-orange-500/20 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Multi-Language Support</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Serve customers in multiple languages without hiring multilingual staff. 
+                        Expand your market reach with native-level communication.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Success Metrics Section -->
+    <section class="py-20 bg-gradient-to-b from-black to-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-4xl lg:text-5xl font-bold mb-6">
+                    Proven <span class="magma-text">Results</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Join hundreds of businesses already transforming their communication 
+                    with Magma Connect's AI voice agent solutions.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-16">
+                <div class="text-center animate-on-scroll">
+                    <div class="text-5xl font-black magma-text mb-2 counter" data-target="500">0</div>
+                    <div class="text-gray-400 text-lg">Businesses Served</div>
+                </div>
+                <div class="text-center animate-on-scroll">
+                    <div class="text-5xl font-black magma-text mb-2 counter" data-target="98">0</div>
+                    <div class="text-gray-400 text-lg">Success Rate %</div>
+                </div>
+                <div class="text-center animate-on-scroll">
+                    <div class="text-5xl font-black magma-text mb-2 counter" data-target="70">0</div>
+                    <div class="text-gray-400 text-lg">Avg Cost Reduction %</div>
+                </div>
+                <div class="text-center animate-on-scroll">
+                    <div class="text-5xl font-black magma-text mb-2 counter" data-target="24">0</div>
+                    <div class="text-gray-400 text-lg">Hours Support</div>
+                </div>
+            </div>
+            
+            <!-- Testimonials Carousel -->
+            <div class="splide animate-on-scroll" id="testimonials-carousel">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <li class="splide__slide">
+                            <div class="card-magma p-8 rounded-lg text-center max-w-2xl mx-auto">
+                                <div class="text-4xl text-orange-500 mb-4">"</div>
+                                <p class="text-lg text-gray-300 mb-6">
+                                    "Magma Connect transformed our customer service completely. We've reduced costs by 65% 
+                                    while improving response times and customer satisfaction. The ROI was evident within the first month."
+                                </p>
+                                <div class="flex items-center justify-center">
+                                    <div>
+                                        <div class="font-semibold text-white">Sarah Johnson</div>
+                                        <div class="text-gray-400">CEO, TechFlow Solutions</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="card-magma p-8 rounded-lg text-center max-w-2xl mx-auto">
+                                <div class="text-4xl text-orange-500 mb-4">"</div>
+                                <p class="text-lg text-gray-300 mb-6">
+                                    "The AI voice agents handle our peak call volumes effortlessly. What used to require 
+                                    a team of 12 people now runs smoothly with just 2 AI agents and incredible cost savings."
+                                </p>
+                                <div class="flex items-center justify-center">
+                                    <div>
+                                        <div class="font-semibold text-white">Michael Chen</div>
+                                        <div class="text-gray-400">Operations Director, Metro Real Estate</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="card-magma p-8 rounded-lg text-center max-w-2xl mx-auto">
+                                <div class="text-4xl text-orange-500 mb-4">"</div>
+                                <p class="text-lg text-gray-300 mb-6">
+                                    "Implementation was seamless and the results exceeded our expectations. Our customers 
+                                    can't tell they're talking to AI, and our team can focus on higher-value activities."
+                                </p>
+                                <div class="flex items-center justify-center">
+                                    <div>
+                                        <div class="font-semibold text-white">Emily Rodriguez</div>
+                                        <div class="text-gray-400">VP Customer Success, E-Commerce Plus</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-orange-500 to-red-500">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="animate-on-scroll">
+                <h2 class="text-4xl lg:text-5xl font-bold mb-6 text-white">
+                    Ready to Transform Your Business?
+                </h2>
+                <p class="text-xl mb-8 text-orange-100">
+                    Join the AI revolution and experience the future of business communication. 
+                    Get started with a personalized consultation and demo.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="contact.html" class="bg-white text-orange-500 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-all duration-300 transform hover:scale-105">
+                        Start Your Transformation
+                    </a>
+                    <a href="services.html" class="border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white hover:text-orange-500 transition-all duration-300">
+                        Explore Our Services
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="text-3xl font-bold magma-text mb-4">Magma Connect</div>
+                <div class="text-gray-400 mb-6">AI & Tech Agency</div>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="mailto:contact@magmaconnect.com" class="text-gray-400 hover:text-orange-500 transition-colors">
+                        contact@magmaconnect.com
+                    </a>
+                    <span class="text-gray-600">|</span>
+                    <a href="tel:346-568-6001" class="text-gray-400 hover:text-orange-500 transition-colors">
+                        346-568-6001
+                    </a>
+                </div>
+                <div class="text-gray-500 text-sm">
+                    © 2024 Magma Connect AI & Tech Agency. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+    
+    <script>
+        // Initialize testimonials carousel
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof Splide !== 'undefined') {
+                new Splide('#testimonials-carousel', {
+                    type: 'loop',
+                    autoplay: true,
+                    interval: 5000,
+                    arrows: false,
+                    pagination: true,
+                    gap: '2rem'
+                }).mount();
+            }
+        });
+    </script>
+</body>
+</html>
